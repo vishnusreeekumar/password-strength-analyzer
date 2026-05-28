@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Strength Analyzer</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#0f172a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+    color:white;
+}
+
+.box{
+    background:#1e293b;
+    padding:30px;
+    border-radius:10px;
+    width:320px;
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    border-radius:6px;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    background:#3b82f6;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+#result{
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Password Strength Analyzer</h2>
+
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="checkPassword()">Check</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function checkPassword(){
+
+    let password = document.getElementById("password").value;
+
+    let strength = 0;
+
+    if(password.length >= 8){
+        strength++;
+    }
+
+    if(/[A-Z]/.test(password)){
+        strength++;
+    }
+
+    if(/[0-9]/.test(password)){
+        strength++;
+    }
+
+    if(/[!@#$%^&*]/.test(password)){
+        strength++;
+    }
+
+    let result = document.getElementById("result");
+
+    if(strength <= 1){
+        result.innerHTML = "Weak Password";
+        result.style.color = "red";
+    }
+    else if(strength <= 3){
+        result.innerHTML = "Medium Password";
+        result.style.color = "orange";
+    }
+    else{
+        result.innerHTML = "Strong Password";
+        result.style.color = "lime";
+    }
+}
+</script>
+
+</body>
+</html>
